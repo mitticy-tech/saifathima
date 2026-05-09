@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Bestie & Love!</title>
+    <style>
+        body {
+            background-color: #ffe4e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        /* This container holds both the card and the gallery side-by-side */
+        .main-container {
+            display: flex;
+            width: 95%;
+            max-width: 1200px;
+            align-items: center;
+            justify-content: center;
+            gap: 50px; /* Space between card and photos */
+            z-index: 10;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            border: 3px solid #ff69b4;
+            flex: 0 0 350px; /* Fixed width for the left box */
+        }
+
+        h1 { color: #ff1493; font-size: 1.8rem; }
+        p { color: #db7093; }
+
+        .btn {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn:hover { background-color: #ff1493; transform: scale(1.05); }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 1.2s ease-out;
+        }
+
+        .photo-gallery.reveal { 
+            opacity: 1; 
+            visibility: visible;
+            transform: translateX(20px);
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 12px 12px 40px 12px;
+            border-radius: 5px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: 0.4s ease;
+            transform: rotate(var(--rotation));
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.1);
+            z-index: 50;
+        }
+
+        .photo-frame img, .photo-frame video {
+            width: 170px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 3px;
+            display: block;
+        }
+
+        /* Floating elements */
+        .surprise-item {
+            position: absolute;
+            font-size: 30px;
+            user-select: none;
+            pointer-events: none;
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .heart-beat {
+            font-size: 40px;
+            animation: beat 0.8s infinite alternate;
+        }
+        @keyframes beat { from { transform: scale(1); } to { transform: scale(1.2); } }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="card">
+            <div class="heart-beat">❤️</div>
+            <h1>Happy Birthday, My Bestie & Love!</h1>
+            <p>May 10th is the most beautiful day because of you.<br> 
+               You fill my life with color pink</p>
+            <p><strong>Tonight's Plan:</strong> Chicken treats! 🍗</p>
+            <button class="btn" onclick="startSurprise()">Click for a Surprise!</button>
+        </div>
+
+        <div class="photo-gallery" id="memoryGallery">
+            
+            <div class="photo-frame" style="--rotation: -7deg;">
+                <video autoplay loop muted playsinline>
+                    <source src="vc105.mp4" type="video/mp4">
+                </video>
+            </div>
+            
+            <div class="photo-frame" style="--rotation: 5deg;">
+                <img src="onelove.jpeg" alt="Memory 1">
+            </div>
+            
+           <div class="photo-frame" style="--rotation: 5deg;">
+                <img src="slovef.jpeg" alt="Memory 1">
+            </div>
+
+            
+            <div class="photo-frame" style="--rotation: 8deg;">
+                <img src="firstmeet.jpeg" alt="Memory 2">
+            </div>
+
+        </div>
+    </div>
+
+   <script>
+    function startSurprise() {
+        // 1. Reveal the photo gallery
+        document.getElementById('memoryGallery').classList.add('reveal');
+        
+        // 2. Start the "Infinite Rain"
+        // This will create a new item every 300 milliseconds
+        setInterval(() => {
+            const item = document.createElement('div');
+            item.className = 'surprise-item';
+            
+            // Randomly choose between the two symbols
+            item.innerHTML = Math.random() > 0.5 ? '🍗' : '💖';
+            
+            // Random horizontal position
+            item.style.left = Math.random() * 100 + 'vw';
+            
+            // Random speed for variety
+            item.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            
+            document.body.appendChild(item);
+
+            // Clean up the element after it finishes its animation 
+            // so the computer doesn't get slow
+            setTimeout(() => {
+                item.remove();
+            }, 5000);
+            
+        }, 300); // 300ms = roughly 3 items per second. Decrease for more!
+    }
+</script>
+</body>
+</html>
